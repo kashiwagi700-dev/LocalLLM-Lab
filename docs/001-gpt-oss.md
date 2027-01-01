@@ -1,4 +1,4 @@
-# 001 · GPT-OSS 20B MXFP4 — CPU / Vulkan
+# 001 · GPT-OSS 20B MXFP4 — CPU / Vulkan / CUDA
 
 2027-01-01 · Windows 11 Pro · Core i7-14650HX · 32 GB RAM · RTX 4060 Laptop 8 GB · NVIDIA 555.99 · llama.cpp b13815 (68ce80193)
 
@@ -16,6 +16,7 @@ Same Japanese audit task, one CLI run per row. Rates are tokens/s. Auto denotes 
 | B | Vulkan / 4 | auto | 1234 | 89.9 | 16.7 | Invented syntax errors |
 | C | CPU / 0 | auto | 1234 | 63.5 | 20.3 | 3/3 |
 | D | Vulkan / 4 | off | 1234 | 77.3 | 5.5 | 2/3 |
+| E | CUDA / 4 | auto | 1234 | 7.6 | 17.2 | 3/3 |
 
 ## 判定根拠 / Checks
 
@@ -31,4 +32,10 @@ C found all three issues but wrongly predicted an exception on overwrite. D miss
 
 この結果だけでVulkan、FA、ドライバーのいずれが原因かは判定できません。次は同一ビルドのCUDA 4層で比較します。
 
-The cause remains open. A fixed seed does not guarantee identical output across backends. CUDA with four layers is pending.
+The cause remains open. A fixed seed does not guarantee identical output across backends. Run E used the CUDA 12.4 test procedure. Actual layer placement was not independently verified.
+
+## E · 初回結果 / First run
+
+3件の再現例をPythonで確認。元の座標は [10, 0, 0]、無効軸操作後の履歴は1件、ID 5は例外なくDからCに置換。回答はID衝突を検出しましたが、上書きまでは説明せず、S03を合格としました。入力速度低下の原因は未確認です。
+
+Python confirmed the three examples. The answer caught the ID collision but missed the overwrite consequence and passed S03. The low prompt rate needs a repeat run.
