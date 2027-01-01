@@ -2,7 +2,7 @@
 
 **実機検証前 / Untested draft** — 1モデル、1ジョブ、同じPCからのみ接続。CPUで応答を確認してからGPUを試します。
 
-One model, one job, loopback only. Start with CPU inference to establish a baseline. The lab has verified CLI inference and CUDA device detection only.
+One model, one job, loopback only. Start with CPU inference to establish a baseline. The lab has verified CLI inference only, including an initial CUDA test.
 
 ## 1. 準備 / Prepare
 
