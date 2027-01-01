@@ -37,3 +37,35 @@ For follow-up tests, run each configuration at least three times. Keep failures 
 | Run / trial | Driver | Prompt t/s | Generation t/s | ID overwrite | Shared position | Invalid move | Notes |
 |---|---|---|---|---|---|---|---|
 | E / 1 | 555.99 | 7.6 | 17.2 | Collision only | Yes | Yes | S03 missed |
+| F / 1 | 555.99 | 329.9 | 36.7 | Yes | Yes | Yes | S01 rationale incomplete |
+
+## CUDA automatic fit / 自動配置
+
+[測定結果 / Measurements](../docs/002-cuda.md)
+
+```powershell
+& $cuda -m $model --device CUDA0 --fit on --fit-target 1024 -c 16384 --seed 1234 --single-turn -f $prompt
+```
+
+## T17–20 再現メモ / Replication notes
+
+Windows PowerShell・Python 3.12。各スクリプト冒頭のROOTとBINを確認。GPT-OSSのMXFP4とQwen4 IQ2_Sの2分割ファイルが必要です。1モデルずつ実行します。T17–18の正解、T19–20の非公開テストは採点器に含まれますが、モデルの入力には渡しません。答えを参照できるエージェントで測定しないでください。
+
+Check ROOT and BIN in each script. Use the specific CUDA build, both GGUF models and both Qwen shards. Answer keys are in the harness, not in prompts. These are local experiments, not a blind leaderboard. Keep logs local.
+
+```powershell
+# Run from repository root on the benchmarks branch
+foreach ($n in 17,18,19,20) {
+    python ".\benchmarks\T$n.py" --self-test
+    if ($LASTEXITCODE -ne 0) { throw "T$n failed" }
+}
+python .\benchmarks\T17.py --sizes 2000
+python .\benchmarks\T17.py --sizes 4000 8000 12000
+python .\benchmarks\T18.py
+python .\benchmarks\T19.py
+python .\benchmarks\T20.py
+```
+
+REVIEWは採点保留、SYNTAXは構文エラー、ERROR/TIMEOUTは実行失敗です。モデル出力は自動実行しません。生成物・ログは公開前に内容を確認してください。
+
+REVIEW means manual review, SYNTAX is a syntax error, ERROR/TIMEOUT indicates a failed run. No generated file is executed. Inspect output before sharing it.
