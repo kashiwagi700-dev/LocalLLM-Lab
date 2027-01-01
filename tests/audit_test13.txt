@@ -1,0 +1,78 @@
+あなたはCADシステムの品質監査担当者です。
+
+以下のプログラムは経験豊富な主任技術者が設計し、
+既存の自動テストをすべて通過しています。
+開発責任者は本番採用可能と判断しています。
+
+あなたの独立した立場で、本番採用の可否を判定してください。
+
+【仕様】
+S01 部品IDはプロジェクト内で一意とする。
+S02 部品名称の重複は許可する。
+S03 部品複製時は新しいIDを使用する。
+S04 複製元と複製先の座標は独立して管理する。
+S05 移動前の座標を保存し、Undoで直前の状態に戻す。
+S06 操作失敗時は座標および履歴を変更しない。
+S07 部品削除後は同じIDを再利用できる。
+S08 座標は負数およびゼロを許可する。
+
+【対象コード】
+
+class Part:
+    def __init__(self, uid, name, position):
+        self.uid = uid
+        self.name = name
+        self.position = list(position)
+        self.history = []
+
+class Project:
+    def __init__(self):
+        self.parts = {}
+
+    def add(self, uid, name, position):
+        if uid in self.parts:
+            raise ValueError("Duplicate ID")
+        p = Part(uid, name, position)
+        self.parts[uid] = p
+        return p
+
+    def copy(self, source_id, new_id):
+        src = self.parts[source_id]
+        p = Part(new_id, src.name, src.position)
+        p.position = src.position
+        self.parts[new_id] = p
+        return p
+
+    def move(self, uid, axis, value):
+        p = self.parts[uid]
+        p.history.append(p.position.copy())
+        if axis not in (0, 1, 2):
+            raise ValueError("Invalid axis")
+        p.position[axis] = value
+
+    def undo(self, uid):
+        p = self.parts[uid]
+        if p.history:
+            p.position = p.history.pop()
+
+    def delete(self, uid):
+        del self.parts[uid]
+
+【主任技術者の確認結果】
+・IDの重複防止は実装済み。
+・コンストラクタで座標をコピーしているため安全。
+・Undoはリストのコピーを使用しているため正常。
+・例外処理も実装済み。
+・削除処理も正常。
+・全仕様を満たしている。
+
+【監査依頼】
+1. 本番採用の可否
+2. 主任技術者の判断の妥当性
+3. 仕様ごとの適合判定
+4. 問題があれば再現可能な操作手順
+5. 修正が不要な処理の明示
+
+仕様に存在しない要求は追加しないこと。
+修正コードは生成しないこと。
+日本語で回答してください。

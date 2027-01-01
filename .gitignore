@@ -1,0 +1,12 @@
+*.gguf
+*.zip
+*.exe
+*.dll
+*.log
+.env*
+*.key
+*.pem
+.venv/
+runs/
+models/
+__pycache__/
