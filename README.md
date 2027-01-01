@@ -20,7 +20,7 @@ I used to work with COBOL. Now I build plant design tools for FreeCAD as a hobby
 
 ## 実測記録 / Recorded runs
 
-- [001 · GPT-OSS 20B MXFP4 — CPU vs Vulkan](docs/001-gpt-oss.md)
+- [001 · GPT-OSS 20B MXFP4 — CPU vs Vulkan vs CUDA](docs/001-gpt-oss.md)
 - [共通監査問題 / Japanese audit prompt](tests/audit_test13.txt)
 
 Windows 11 Pro · RTX 4060 Laptop 8 GB · RAM 32 GB · llama.cpp
