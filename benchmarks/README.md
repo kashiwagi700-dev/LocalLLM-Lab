@@ -17,7 +17,7 @@ $common = @('-m',$model,'--fit','off','-c','16384','--seed','1234','--single-tur
 Get-FileHash -Path $model,$prompt -Algorithm SHA256
 ```
 
-1行ずつ、前の試験終了後に実行。Eは未測定。Run one line at a time. E is pending.
+1行ずつ、前の試験終了後に実行。Eは初回測定済み。Run one line at a time. E has one observation.
 
 ```powershell
 # C: CPU
@@ -36,4 +36,4 @@ For follow-up tests, run each configuration at least three times. Keep failures 
 
 | Run / trial | Driver | Prompt t/s | Generation t/s | ID overwrite | Shared position | Invalid move | Notes |
 |---|---|---|---|---|---|---|---|
-| E / 1 | | | | | | | |
+| E / 1 | 555.99 | 7.6 | 17.2 | Collision only | Yes | Yes | S03 missed |
