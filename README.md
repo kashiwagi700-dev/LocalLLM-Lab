@@ -20,6 +20,8 @@ I used to work with COBOL. Now I build plant design tools for FreeCAD as a hobby
 
 ## 実測記録 / Recorded runs
 
+- [003 · モデルを15分残したら、2件目の準備は0.03秒 / Keeping one model warm](docs/003-model-reuse.md)
+
 - [002 · CUDA自動配置と監査・制作・修正試験 / CUDA and CAD tasks](docs/002-cuda.md)
 
 - [001 · GPT-OSS 20B MXFP4 — CPU vs Vulkan vs CUDA](docs/001-gpt-oss.md)
